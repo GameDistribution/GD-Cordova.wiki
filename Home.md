@@ -10,13 +10,13 @@ Open the terminal on cordova project folder and run the command below according 
 **cordova plugin add ~/GDApi**
 
 ### Methods
-* cordova.plugins.GDApi.init(["GAME_ID","USER_ID"],successCallbackFunction,errorCallbackFunction);
+* cordova.plugins.gdApi.init(["GAME_ID","USER_ID"],successCallbackFunction,errorCallbackFunction);
 
-* cordova.plugins.GDApi.showBanner(successCallbackFunction,errorCallbackFunction);
+* cordova.plugins.gdApi.showBanner(successCallbackFunction,errorCallbackFunction);
 
-* cordova.plugins.GDApi.setAdListener(onEventReceivedCallbackFunction,errorCallbackFunction);
+* cordova.plugins.gdApi.setAdListener(onEventReceivedCallbackFunction,errorCallbackFunction);
 
-* cordova.plugins.GDApi.addTestDevice("DEVICE_ID",successCallbackFunction,errorCallbackFuntion);
+* cordova.plugins.gdApi.addTestDevice("DEVICE_ID",successCallbackFunction,errorCallbackFuntion);
 If any test device is added, api will return a test ads. This requires Adx integration to be live.
 
 
@@ -41,15 +41,15 @@ var app = {
         var userId=  "82B343C2-7535-41F8-A620-C518E96DE8F6-s1";
 
         // Init also means requesting preroll ad if developer enables it on analytic side.
-        cordova.plugins.GDApi.init([gameId,userId],this.succes,this.error);
+        cordova.plugins.gdApi.init([gameId,userId],this.succes,this.error);
 
         // This is an example usage. We request ads per two mins.
         setInterval(function() {
-            cordova.plugins.GDApi.showBanner(this.succes,this.error);
+            cordova.plugins.gdApi.showBanner(this.succes,this.error);
         }, 120000);
 
         // Handling ad events such as "ad received, started, closed"
-        cordova.plugins.GDApi.setAdListener(this.onBannerEvent,this.error);
+        cordova.plugins.gdApi.setAdListener(this.onBannerEvent,this.error);
 
     },
 
@@ -75,7 +75,7 @@ To be able to test , we need to add "GDApi.js" and "index.js" into www/index.htm
 <pre><code>//on index.html
 //our plugin path on project. It must be put after "cordova.js"
 <script type="text/javascript" src="cordova.js"></script>
-<script type="text/javascript" src="plugins\gd.plugin.cordova.api\www\GDApi.js"></script> 
+<script type="text/javascript" src="plugins\cordova-plugin-gdapi\www\gdApi.js"></script> 
 <script type="text/javascript" src="js/index.js"></script> 
 </code></pre>
 
