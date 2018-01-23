@@ -16,8 +16,8 @@ Open the terminal on cordova project folder and run the command below according 
 
 * cordova.plugins.gdApi.setAdListener(onEventReceivedCallbackFunction,errorCallbackFunction);
 
-* cordova.plugins.gdApi.addTestDevice("DEVICE_ID",successCallbackFunction,errorCallbackFuntion);
-If any test device is added, api will return a test ads. This requires Adx integration to be live.
+* cordova.plugins.gdApi.enableTestAds();
+If enabled, api will return a test ads.
 
 
 
