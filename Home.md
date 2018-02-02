@@ -26,6 +26,7 @@ When you attach **onEventReceivedCallbackFunction** to listener, this method is 
 "event" parameter contains the name of event.
 
 **BANNER_RECEIVED**: This event is fired when an ad is received. Also "adType" of data contains the type of ads loaded.
+
 **BANNER_STARTED**: This event is fired when an ad starts to show up.
 
 **BANNER_CLOSED**: This event is fired when an ad is closed.
