@@ -26,9 +26,13 @@ When you attach **onEventReceivedCallbackFunction** to listener, this method is 
 "event" parameter contains the name of event.
 **BANNER_RECEIVED**: This event is fired when an ad is received. Also "adType" of data contains the type of ads loaded.
 **BANNER_STARTED**: This event is fired when an ad starts to show up.
+
 **BANNER_CLOSED**: This event is fired when an ad is closed.
+
 **BANNER_FAILED**: This event is fired when an ad is failed to load. Also, "message" of data contains why.
+
 **API_IS_READY**: This event means the api is ready to serve ads. You can invoke "showBanner".
+
 **API_NOT_READY**: When something goes wrong with the api, this event is invoked. Api is supposed to be init again.
 
 ### How to Use
