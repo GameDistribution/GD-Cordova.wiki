@@ -52,21 +52,16 @@ var app = {
     },
 
     receivedEvent: function(id) {
-        // Device is ready, we can init api here.
-        var gameId = "853f13d525a54ce79c102a5c46b56715";
+         var gameId = "853f13d525a54ce79c102a5c46b56715";
         var userId=  "82B343C2-7535-41F8-A620-C518E96DE8F6-s1";
 
-        // Init also means requesting preroll ad if developer enables it on analytic side.
-        cordova.plugins.gdApi.init([gameId,userId],this.succes,this.error);
-
-        // This is an example usage. We request ads per two mins.
-        setInterval(function() {
-            cordova.plugins.gdApi.showBanner(this.succes,this.error);
-        }, 120000);
-
+        // cordova.plugins.gdApi.enableTestAds();
         // Handling ad events such as "ad received, started, closed"
         cordova.plugins.gdApi.setAdListener(this.onBannerEvent,this.error);
 
+        // Init also means requesting preroll ad if developer enables it on analytic side.
+        cordova.plugins.gdApi.init([gameId,userId],this.succes,this.error);
+     
     },
 
     succes: function(data){
@@ -78,6 +73,11 @@ var app = {
     },
 
     onBannerEvent: function (data) {
+      switch(data.event){
+         case 'API_IS_READY':
+             cordova.plugins.gdApi.showBanner(this.succes,this.error);
+             break;
+      }
       console.log(JSON.stringify(data));
     }
 };
