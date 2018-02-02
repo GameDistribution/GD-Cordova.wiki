@@ -24,6 +24,7 @@ If enabled, api will return a test ads.
 When you attach **onEventReceivedCallbackFunction** to listener, this method is invoked with data. This data will contain: "event" , "message" and "adType" (only for banner received event).
 
 "event" parameter contains the name of event.
+
 **BANNER_RECEIVED**: This event is fired when an ad is received. Also "adType" of data contains the type of ads loaded.
 **BANNER_STARTED**: This event is fired when an ad starts to show up.
 
