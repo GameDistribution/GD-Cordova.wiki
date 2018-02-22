@@ -10,9 +10,12 @@ Open the terminal on cordova project folder and run the command below according 
 **cordova plugin add ~/GDApi**
 
 ### Methods
-* cordova.plugins.gdApi.init(["GAME_ID","USER_ID"],successCallbackFunction,errorCallbackFunction);
+* cordova.plugins.gdApi.init(["GAME_ID","USER_ID"]);
 
-* cordova.plugins.gdApi.showBanner(successCallbackFunction,errorCallbackFunction);
+* cordova.plugins.gdApi.showBanner();
+
+* cordova.plugins.gdApi.showPreload();
+If there is a preloaded ad, this method show the ad. Otherwise, you ll get events about it.
 
 * cordova.plugins.gdApi.setAdListener(onEventReceivedCallbackFunction,errorCallbackFunction);
 
@@ -36,6 +39,12 @@ When you attach **onEventReceivedCallbackFunction** to listener, this method is 
 **API_IS_READY**: This event means the api is ready to serve ads. You can invoke "showBanner".
 
 **API_NOT_READY**: When something goes wrong with the api, this event is invoked. Api is supposed to be init again.
+
+**PRELOAD_FAILED**: This event is fired when preloaded ad is failed to show. Also, "message" of data contains why.
+
+**PRELOAD_COMPLETE**: This event is fired when preloaded ad is closed.
+
+**PRELOAD_AD**: This event is fired when preload ad is received. 
 
 ### How to Use
 
@@ -75,9 +84,12 @@ var app = {
     onBannerEvent: function (data) {
       switch(data.event){
          case 'API_IS_READY':
-             cordova.plugins.gdApi.showBanner(this.succes,this.error);
+             cordova.plugins.gdApi.showBanner();
              break;
-      }
+         case 'PRELOAD_AD':
+             cordova.plugins.gdApi.showPreload();
+             break;
+       }
       console.log(JSON.stringify(data));
     }
 };
