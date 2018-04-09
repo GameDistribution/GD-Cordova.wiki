@@ -1,4 +1,4 @@
-Current this plugin is on test environment and not published yet. This wiki describes how to integrate plugin as relative path into a cordova app.
+This wiki describes how to integrate plugin as relative path into a cordova app.
 
 After downloading GDApi plugin, place it somewhere in your project so that you can access its path easily.
 
